@@ -73,8 +73,12 @@ jobs:
           IMAGE="${IMAGE,,}"
           docker pull "$IMAGE:$SHA"
           docker run -d --name demo-api -p 3000:3000 "$IMAGE:$SHA"
-          curl --fail --silent --show-error --retry 10 --retry-delay 2 --retry-connrefused http://localhost:3000/health | grep '"status":"ok"'
+          sleep 5
+          docker logs demo-api
+          curl --fail --silent --show-error --retry 15 --retry-delay 3 --retry-connrefused http://localhost:3000/health | grep '"status":"ok"'
           docker rm -f demo-api > /dev/null 2>&1 || true
+
+
 
       - name: Limpieza del contenedor
         if: always()
